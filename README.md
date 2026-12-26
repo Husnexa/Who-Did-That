@@ -12,7 +12,7 @@
 [![Build](https://github.com/Husnexa/Who-Did-That/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Husnexa/Who-Did-That/actions/workflows/build.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-34D399)](LICENSE)
 
-<img src="docs/images/demo.gif" alt="Demo: an advert opens by itself, Ctrl + Alt + W brings a small detective who names the program, Block closes the window from then on. A click on the card opens the app window, where known programs and a website are ticked, blocks can be taken back and the theme is chosen. Then an unknown program makes a ting, the detective comes up by himself, and after one press on I know it he stays away" width="900">
+<img src="docs/images/demo.gif" alt="Demo: an advert opens by itself, Ctrl + Alt + W brings a small detective who names the program, Block closes the window from then on. A click on the card opens the app window and tells what the program is, why it ran and what for. There known programs and a website are ticked, blocks can be taken back and the theme is chosen. Then an unknown program makes a ting, the detective comes up by himself, and after one press on I know it he stays away" width="900">
 
 **[Download for Windows](https://github.com/Husnexa/Who-Did-That/releases/latest)** · [What it finds](#what-it-finds) · [Pictures](#pictures) · [Exact names](#exact-names-for-the-ting) · [What it cannot know](#what-it-cannot-know) · [Privacy](#privacy) · [Support](#support) · [What is new](CHANGELOG.md)
 
@@ -32,16 +32,16 @@ The setup installs for you alone, without an administrator and without a questio
 The app is not code-signed, so SmartScreen may warn at the first start. Every release has a `SHA256SUMS.txt` to check a download against:
 
 ```powershell
-Get-FileHash .\WhoDidThat-Setup-1.5.5.exe
+Get-FileHash .\WhoDidThat-Setup-1.5.6.exe
 ```
 
 ## How it works
 
 The app sits quietly beside the clock. When something happens, press **Ctrl + Alt + W**. The little detective says who it was, "How to stop it" explains how to switch it off and opens the right page of Windows, and "Block" stops it from inside the app. On keyboards where Ctrl + Alt + W types a letter, choose Win + F9 or Ctrl + Alt + F9 in the options. For the sounds of Windows the button says what it really does: "Mute all Windows sounds".
 
-**The card and the app.** The keys bring a small card in the corner for a quick look, gone with the next click elsewhere. A click on the card, or the icon beside the clock, opens the app: a window of its own with the list of the last minutes, the programs you know, what is blocked, and the options. Closing the window does not stop the watching; "Exit" in the menu of the icon does.
+**The card and the app.** The keys bring a small card in the corner for a quick look, gone with the next click elsewhere, or after the time you chose for the card. A click on the card tells the rest: what the program is, why it ran and what for, such as the script that PowerShell was started with. That click, or one on the icon beside the clock, opens the app: a window of its own with the list of the last minutes, the programs you know, what is blocked, and the options. Closing the window does not stop the watching; "Exit" in the menu of the icon does.
 
-**Programs you know.** With the switch on the page "Programs you know", the card also comes up on its own when an unknown program did something or an unknown website sent a notification, even one without a sound, for six seconds or as long as you choose, and without taking you out of your work. You decide which programs you know: tick them in the list, type the name of an installed program or a website (such as facebook.com), pick from "All programs", choose the file of any other program, or press "I know it" on the card, and they never bring it up. The app also notes the folder of a program you know: when something else comes with the same name, the card comes up and says so. Nothing is ticked by itself. It stays away when the app can only guess, and over films, games and presentations. While "Do not disturb" of Windows is on, a notification without a sound does not bring it up. This is off until you switch it on.
+**Programs you know.** With the switch on the page "Programs you know", the card also comes up on its own when an unknown program did something or an unknown website sent a notification, even one without a sound, for five seconds or as long as you choose, and without taking you out of your work. You decide which programs you know: tick them in the list, type the name of an installed program or a website (such as facebook.com), pick from "All programs", choose the file of any other program, or press "I know it" on the card, and they never bring it up. The app also notes the folder of a program you know: when something else comes with the same name, the card comes up and says so. Nothing is ticked by itself. It stays away when the app can only guess, and over films, games and presentations. While "Do not disturb" of Windows is on, a notification without a sound does not bring it up. This is off until you switch it on.
 
 **Block, and Undo.** The app blocks only what you choose, and every block has an Undo: on the card, and as a switch on the page Blocked, where "Remove" also takes it off the list.
 
@@ -109,7 +109,7 @@ In a live test on one PC, eight test programs each made one such sound for the f
 - **No sound and no picture is recorded.** For sounds the app reads the loudness meter that Windows keeps for each program.
 - **What you type is never seen.** There is no keyboard hook. To tell your own actions from those of a program, the app asks Windows only about the mouse buttons, the keys that open windows (Ctrl, Alt, Win, Tab, Enter, Esc, Delete, Print Screen, the menu key and F1 to F12), and how long ago the last input was, not what it was. It never asks about letters or digits.
 - **Messages are not read.** From the notification list of Windows it takes the app and the time. For a browser it also takes the address of the website, nothing else; "Website names" switches that off.
-- **It forgets.** Events stay in memory for about an hour at most and are gone when the app closes; you choose whether the list shows the last 5, 10, 30 or 60 minutes. Only your options are saved, in `%LOCALAPPDATA%\Who Did That`. They hold the programs you know and what you blocked, with the title of a blocked window; of a command line only a fingerprint.
+- **It forgets.** Events stay in memory for about an hour at most and are gone when the app closes; you choose whether the list shows the last 5, 10, 30 or 60 minutes. Only your options are saved, in `%LOCALAPPDATA%\Who Did That`. They hold the programs you know and what you blocked, with the title of a blocked window; of a command line only a fingerprint. The list shows the name of a script or command, never the whole line, because that can hold a password.
 - **No driver, and no administrator rights unless you allow exact names for the "ting".**
 
 ## Languages

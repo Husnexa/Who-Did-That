@@ -141,5 +141,22 @@
   "The sounds could not be read just now, so one may be missing.": "Nie udało się teraz odczytać dźwięków, więc jakiegoś może brakować.",
   "Remove": "Usuń",
   "Keys for the last answer": "Klawisze ostatniej odpowiedzi",
-  "It has the name of a program you know, but it is another file: {0}": "Nazywa się jak znany ci program, ale to inny plik: {0}"
+  "It has the name of a program you know, but it is another file: {0}": "Nazywa się jak znany ci program, ale to inny plik: {0}",
+  "It runs inside {0}.": "Działa wewnątrz programu {0}.",
+  "What it is: {0}": "Co to jest: {0}",
+  "Why it ran: {0}": "Dlaczego działało: {0}",
+  "What for: {0}": "Po co: {0}",
+  "A tool that other programs use to get their work done.": "Narzędzie, którym inne programy wykonują swoją pracę.",
+  "A program that does not let itself be looked at.": "Program, który nie daje się obejrzeć.",
+  "A part of Windows.": "Część systemu Windows.",
+  "A program from {0}.": "Program firmy {0}.",
+  "A program that does not say who made it.": "Program, który nie podaje, kto go stworzył.",
+  "It is not known any more who started it.": "Nie wiadomo już, kto go uruchomił.",
+  "It starts together with Windows.": "Uruchamia się razem z systemem Windows.",
+  "It was opened from the desktop, the taskbar or the Start menu.": "Otwarto z pulpitu, paska zadań lub menu Start.",
+  "Windows started it, for you or for another program.": "Uruchomił go Windows, dla ciebie lub dla innego programu.",
+  "It has been running since {0}.": "Działa od {0}.",
+  "It ran {0}.": "Wykonano {0}.",
+  "It ran a command that is hidden in code.": "Wykonano polecenie ukryte w kodzie.",
+  "It did not say.": "Nie podano."
 }

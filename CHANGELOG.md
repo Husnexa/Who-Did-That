@@ -1,5 +1,13 @@
 # Changes
 
+## 1.5.6
+
+- An app that runs inside a browser is told by its own name: "It was Netflix." instead of "It was Microsoft Edge.", for the Netflix app of the Store and for web apps of Edge and Chrome. The card says in which browser it runs. A sound that WhatsApp and others play through WebView2 carries the name of that program too.
+- Click the card, and the app now says three things about the program: what it is, why it ran and what for, such as the script that PowerShell was started with. Only the name of the script or command is shown, never the whole line, because that can hold a password.
+- The card always leaves after the time you chose. Before, it stayed for good when Windows had put it in front. That also holds when you open it with the keys. A press on it begins the time again, and it waits while the mouse is on it.
+- The card stays for 5 seconds unless you choose another time. It was 6. A time you chose stays as it is.
+- A program that you switched off on the startup page of Windows is no longer said to start together with Windows.
+
 ## 1.5.5
 
 - A program you know is now recognised by its folder too. When another file comes with the same name, the card comes up and says so.

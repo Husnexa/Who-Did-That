@@ -23,7 +23,7 @@ public sealed class Options
     /// <summary>The card comes up by itself for a program that is not in <see cref="Known"/>.</summary>
     public bool ShowUnknown { get; set; }
     /// <summary>How many seconds the card stays that came up by itself.</summary>
-    public int CardSeconds { get; set; } = 6;
+    public int CardSeconds { get; set; } = 5;
     /// <summary>Names of programs and websites the user knows.</summary>
     public List<string> Known { get; set; } = [];
     /// <summary>"Light" or "Dark". Empty follows Windows.</summary>

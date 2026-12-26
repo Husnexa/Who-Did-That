@@ -136,7 +136,7 @@ public sealed partial class Blocks(Options options, Action save)
 
     // ---- windows
 
-    static readonly HashSet<string> Browsers = new(StringComparer.OrdinalIgnoreCase)
+    internal static readonly HashSet<string> Browsers = new(StringComparer.OrdinalIgnoreCase)
         { "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "arc.exe", "iexplore.exe" };
 
     public static bool IsConsole(string cls) => cls is "CASCADIA_HOSTING_WINDOW_CLASS" or "ConsoleWindowClass";

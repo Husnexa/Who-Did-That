@@ -63,7 +63,7 @@
                   <TextBlock Grid.Column="2" Text="{Binding When}" FontSize="12" Margin="8,2,0,0" Foreground="{DynamicResource Text2}"/>
                   <TextBlock x:Name="Arrow" Grid.Column="3" Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Margin="10,5,0,0" Foreground="{DynamicResource Text3}"/>
                   <StackPanel x:Name="More" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Visibility="Collapsed" Margin="0,8,0,2">
-                    <TextBlock Text="{Binding Answer.Reason}" Visibility="{Binding HasReason}" TextWrapping="Wrap" FontSize="12.5" Margin="0,0,0,6" Foreground="{DynamicResource Text2}"/>
+                    <TextBlock Text="{Binding Reason}" Visibility="{Binding HasReason}" TextWrapping="Wrap" FontSize="12.5" LineHeight="19" Margin="0,0,0,8" Foreground="{DynamicResource Text2}"/>
                     <TextBlock Text="{Binding Meaning}" Visibility="{Binding HasMeaning}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8" Foreground="{DynamicResource Text}"/>
                     <TextBlock Text="{Binding Answer.HowToStop}" Visibility="{Binding HasStop}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource Text}"/>
                     <WrapPanel>

@@ -22,7 +22,10 @@ public sealed class Alerts(Options options)
     }
 
     /// <summary>The program itself, or the one that started a helper such as PowerShell.</summary>
-    public static bool Knows(Options o, Answer a) => Knows(o, a.Who, a.Program) || Knows(o, a.Behind, a.BehindProgram) || Knows(o, Installed.StoreName(a.Program));
+    public static bool Knows(Options o, Answer a) => Knows(o, a.Who, FileOf(a)) || Knows(o, a.Behind, a.BehindProgram) || Knows(o, Installed.StoreName(a.Program));
+
+    /// <summary>The file of a browser would be the same for every app in it.</summary>
+    static string? FileOf(Answer a) => a.InBrowser ? null : a.Program;
 
     static bool Knows(Options o, string? name, string? program) => Knows(o, name) && !IsElsewhere(o, name!, program);
 
@@ -37,7 +40,7 @@ public sealed class Alerts(Options options)
     static string Place(string program) => System.Text.RegularExpressions.Regex.Replace(Path.GetDirectoryName(program) ?? program, @"\d+(\.\d+)*", "#").ToUpperInvariant();
 
     /// <summary>What the user presses at an answer: known, or no longer known.</summary>
-    public static void Set(Options o, Answer a, bool known) => Set(o, a.Behind ?? a.Who, known, a.Behind != null ? a.BehindProgram : a.Program);
+    public static void Set(Options o, Answer a, bool known) => Set(o, a.Behind ?? a.Who, known, a.Behind != null ? a.BehindProgram : FileOf(a));
 
     /// <param name="program">Its file, when it is certain. Without one the place is noted when the program first does something.</param>
     public static void Set(Options o, string name, bool known, string? program = null)
@@ -62,7 +65,7 @@ public sealed class Alerts(Options options)
     {
         bool any = false;
         foreach (var a in answers.Where(a => a.Certainty == Certainty.Sure))
-            foreach (var (name, program) in new[] { (a.Who, a.Program), (a.Behind, a.BehindProgram) })
+            foreach (var (name, program) in new[] { (a.Who, FileOf(a)), (a.Behind, a.BehindProgram) })
                 if (name != null && program != null && o.Known.Exists(k => k.Equals(name, StringComparison.OrdinalIgnoreCase)) && !o.KnownPlaces.ContainsKey(name.ToUpperInvariant()))
                 {
                     Note(o, name, program);

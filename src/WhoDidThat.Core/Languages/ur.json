@@ -141,5 +141,22 @@
   "The sounds could not be read just now, so one may be missing.": "ابھی آوازیں پڑھی نہیں جا سکیں، اس لیے کوئی رہ سکتی ہے۔",
   "Remove": "ہٹائیں",
   "Keys for the last answer": "آخری جواب کی کلیدیں",
-  "It has the name of a program you know, but it is another file: {0}": "اس کا نام آپ کے جانے پہچانے پروگرام جیسا ہے، مگر یہ کوئی اور فائل ہے: {0}"
+  "It has the name of a program you know, but it is another file: {0}": "اس کا نام آپ کے جانے پہچانے پروگرام جیسا ہے، مگر یہ کوئی اور فائل ہے: {0}",
+  "It runs inside {0}.": "یہ {0} کے اندر چلتا ہے۔",
+  "What it is: {0}": "یہ کیا ہے: {0}",
+  "Why it ran: {0}": "کیوں چلا: {0}",
+  "What for: {0}": "کس لیے: {0}",
+  "A tool that other programs use to get their work done.": "ایک اوزار جس سے دوسرے پروگرام اپنا کام کرواتے ہیں۔",
+  "A program that does not let itself be looked at.": "ایسا پروگرام جو اپنے بارے میں دیکھنے نہیں دیتا۔",
+  "A part of Windows.": "ونڈوز کا حصہ۔",
+  "A program from {0}.": "{0} کا پروگرام۔",
+  "A program that does not say who made it.": "ایسا پروگرام جو نہیں بتاتا کہ اسے کس نے بنایا۔",
+  "It is not known any more who started it.": "اب معلوم نہیں کہ اسے کس نے چلایا۔",
+  "It starts together with Windows.": "یہ ونڈوز کے ساتھ شروع ہوتا ہے۔",
+  "It was opened from the desktop, the taskbar or the Start menu.": "اسے ڈیسک ٹاپ، ٹاسک بار یا اسٹارٹ مینو سے کھولا گیا۔",
+  "Windows started it, for you or for another program.": "اسے ونڈوز نے چلایا، آپ کے لیے یا کسی اور پروگرام کے لیے۔",
+  "It has been running since {0}.": "یہ {0} سے چل رہا ہے۔",
+  "It ran {0}.": "اس نے {0} چلایا۔",
+  "It ran a command that is hidden in code.": "اس نے کوڈ میں چھپی ہوئی کمانڈ چلائی۔",
+  "It did not say.": "اس نے نہیں بتایا۔"
 }

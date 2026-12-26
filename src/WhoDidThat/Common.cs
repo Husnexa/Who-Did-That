@@ -35,7 +35,8 @@ public sealed class Row(Answer answer, Func<Block?, bool> isOn) : INotifyPropert
     public string PageName => Answers.PageName(Answer.SettingsPage);
     public Visibility HasIcon => Show(Icon != null);
     public Visibility NoIcon => Show(Icon == null);
-    public Visibility HasReason => Show(Answer.Reason.Length > 0);
+    public Visibility HasReason => Show(Reason.Length > 0);
+    public string Reason => Answer.Story.Length > 0 ? Answer.Story : Answer.Reason;
     public Visibility HasStop => Show(Answer.HowToStop.Length > 0);
     public Visibility HasPage => Show(Answer.SettingsPage != null);
     public Visibility HasProgram => Show(Answer.Program != null);

@@ -62,8 +62,9 @@ public static class Installed
         int at = program?.IndexOf(apps, StringComparison.OrdinalIgnoreCase) ?? -1;
         if (at < 0) return null;
         string folder = program![(at + apps.Length)..].Split('\\')[0];
-        if (Store.TryGetValue(folder, out var known)) return known;
+        lock (Store) if (Store.TryGetValue(folder, out var known)) return known;
         var parts = folder.Split('_');
-        return Store[folder] = parts.Length < 5 ? null : NotificationLog.NameOf($"{parts[0]}_{parts[^1]}!App");
+        string? name = parts.Length < 5 ? null : NotificationLog.NameOf($"{parts[0]}_{parts[^1]}!App");
+        lock (Store) return Store[folder] = name;
     }
 }

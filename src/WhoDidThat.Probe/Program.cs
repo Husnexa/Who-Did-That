@@ -12,6 +12,8 @@ return args.FirstOrDefault() switch
     "cost" => Cost(),
     "timing" => Timing(),
     "taps" => Taps(),
+    "inside" => ListInside(),
+    "story" => ListStories(),
     "calls" => Calls(args[1], int.Parse(args[2]), int.Parse(args[3])),
     "exact" => Exact.Run(args.ElementAtOrDefault(1)),
     ExactNames.Argument => Exact.Listen(args[1]),
@@ -85,6 +87,26 @@ static int Taps()
     return seen == sent && sent > 0 ? 0 : 1;
 }
 
+// What would be said about each kind of program that runs right now.
+static int ListStories()
+{
+    var table = new ProcessTable();
+    table.Refresh();
+    foreach (var p in Process.GetProcesses().Select(p => table.Find(p.Id)).OfType<ProcessFacts>().Where(p => p.Path != null).DistinctBy(p => p.Exe).OrderBy(p => p.Exe))
+        Console.WriteLine($"== {p.Name} ({p.Exe})\n{Story.Of(Inside.OfSound(p, table), table, DateTime.Now, "")}");
+    return 0;
+}
+
+// Under which name a sound of each browser process would be told right now.
+static int ListInside()
+{
+    var table = new ProcessTable();
+    table.Refresh();
+    foreach (var told in Process.GetProcesses().Where(p => p.ProcessName is "msedge" or "chrome" or "msedgewebview2").Select(p => table.Find(p.Id)).OfType<ProcessFacts>().Select(p => (p.Exe, Inside.OfSound(p, table).Name)).GroupBy(x => x))
+        Console.WriteLine($"{told.Key.Exe} -> {told.Key.Name} ({told.Count()} processes)");
+    return 0;
+}
+
 // Which thread of the watcher uses the processor.
 static int Cost()
 {
@@ -134,6 +156,14 @@ static class Acts
                 var f = Make("Probe window");
                 f.Shown += async (_, _) => { await Task.Delay(int.Parse(arg)); f.Close(); };
                 Application.Run(f);
+                break;
+            case "app":
+                // A window with the mark of an app, as a browser gives it to one that runs inside. "-" is no mark.
+                string[] how = Environment.GetCommandLineArgs();
+                var web = new Quiet { Text = "Probe app", Width = 320, Height = 180 };
+                if (how[4] != "-") Mark(web.Handle, how[4]);
+                web.Shown += async (_, _) => { await Task.Delay(int.Parse(arg)); web.Close(); };
+                Application.Run(web);
                 break;
             case "steal":
                 var s = Make("Probe thief");
@@ -251,6 +281,16 @@ static class Acts
             case "beep": MessageBeep(0x40); Thread.Sleep(1500); break;
         }
         return 0;
+    }
+
+    static void Mark(nint window, string id)
+    {
+        var iid = typeof(Inside.IPropertyStore).GUID;
+        Marshal.ThrowExceptionForHR(Inside.SHGetPropertyStoreForWindow(window, ref iid, out var store));
+        var key = Inside.Mark;
+        var v = new Inside.Value { Type = 31, Text = Marshal.StringToCoTaskMemUni(id) };
+        Marshal.ThrowExceptionForHR(store.SetValue(ref key, ref v));
+        store.Commit();
     }
 
     public static Form Make(string title) => new() { Text = title, Width = 320, Height = 140, StartPosition = FormStartPosition.CenterScreen };
@@ -395,6 +435,7 @@ sealed class Trial
         Check("version of a release", Updates.VersionIn("/Husnexa/Who-Did-That/releases/tag/v1.10.2") == new Version(1, 10, 2) && new Version(1, 10, 2) > new Version(1, 9, 9));
         Check("anything else is no version", new[] { "", "/Husnexa/Who-Did-That/releases", "/x/releases/tag/v2", "/x/releases/tag/v1.2.0-beta" }.All(a => Updates.VersionIn(a) == null));
         Check("an app for all users is updated for all users", Updates.IsForAll(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + @"\Who Did That\WhoDidThat.exe") && !Updates.IsForAll(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\Programs\Who Did That\WhoDidThat.exe"));
+        Check("the card stays five seconds unless another time was chosen", new Options().CardSeconds == 5 && JsonSerializer.Deserialize<Options>("{}")!.CardSeconds == 5 && JsonSerializer.Deserialize<Options>("{\"CardSeconds\":3}")!.CardSeconds == 3);
         var know = new Options { ShowUnknown = true };
         Answer Did(string name, int ago = 1, string? path = null) => new(DateTime.Now.AddSeconds(-ago), name, "made a sound", "", "", path, null) { Kind = Kind.Sound };
         string? Up(params Answer[] a) => new Alerts(know).Next(a, DateTime.Now, @"C:\front.exe")?.Who;
@@ -412,6 +453,33 @@ sealed class Trial
         Check("nor behind a helper", new Alerts(named).Next([helper], DateTime.Now, null) != null && new Alerts(named).Next([helper with { BehindProgram = @"C:\Apps\Tool\app-3.0\tool.exe" }], DateTime.Now, null) == null);
         Alerts.Set(named, "Tool", false);
         Check("taken off the list, its places are forgotten", named.KnownPlaces.Count == 0 && Of(@"C:\Apps\Tool\app-3.0\tool.exe") == "Tool");
+        Check("the mark of an app is told from the one of a browser", Inside.IsApp("4DF9E0F8.Netflix_x!Netflix.App") && Inside.IsApp("Chrome._crx_abc") && !Inside.IsApp("Chrome.UserData.Profile1") && !Inside.IsApp("MSEdge") && !Inside.IsApp("Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe!App"));
+        ProcessFacts Edge(string command, string exe = "msedge.exe") => new(1, 2, DateTime.Now, exe, @"C:\Edge\" + exe, command, "Edge");
+        string ab = new('b', 32);
+        Check("the app a browser was started for", Inside.IdIn(Edge("msedge.exe --ip-aumid=A.B_c!D.App /prefetch:5")) == "A.B_c!D.App" && Inside.IdIn(Edge($"msedge.exe --app-id={ab}")) == "MSEdge._crx_" + ab
+            && Inside.IdIn(Edge($"chrome.exe --app-id={ab}", "chrome.exe")) == "Chrome._crx_" + ab && Inside.IdIn(Edge("msedge.exe --profile-directory=Default")) == null);
+        var table = new ProcessTable();
+        table.Refresh();
+        var own = table.Find(Environment.ProcessId)!;
+        const string calc = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App";
+        string? Sounds(string exe, params string?[] windows) => Inside.OfSound(own with { Exe = exe, Name = "Edge" }, table, _ => [.. windows]).Name;
+        // A PC of a test service may come without the calculator.
+        string calculator = NotificationLog.StartName(calc) ?? "Edge";
+        Check("sound of an app inside a browser", Sounds("msedge.exe", calc) == calculator && Sounds("msedge.exe", calc, calc) == calculator);
+        Check("with anything else of the browser open it is the browser", Sounds("msedge.exe", calc, "MSEdge") == "Edge" && Sounds("msedge.exe", calc, null) == "Edge" && Sounds("msedge.exe") == "Edge" && Sounds("other.exe", calc) == "Edge");
+        Check("sound through WebView2 is the one of its program", table.ParentOf(own) is not { Path: not null } up2 || Sounds("msedgewebview2.exe") == up2.Name);
+        string? Runs(string exe, string line) => Story.Task(new(1, 2, DateTime.Now, exe, @"C:\x\" + exe, line, "x"));
+        Check("the script a tool was started with", Runs("powershell.exe", @"""C:\Windows\powershell.exe"" -NoProfile -File ""C:\My Tools\clean up.ps1"" -Password hunter2") == "clean up.ps1" && Runs("cmd.exe", @"cmd /c C:\t\run.bat secret") == "run.bat"
+            && Runs("wscript.exe", @"wscript.exe //B C:\t\a.vbs") == "a.vbs" && Runs("node.exe", @"""C:\node.exe"" C:/t/server.js --token=abc") == "server.js" && Runs("rundll32.exe", @"rundll32.exe C:\Windows\System32\shell32.dll,Control_RunDLL") == "shell32.dll");
+        Check("only the names of commands, no passwords", Runs("powershell.exe", "powershell -Command \"Get-Process | Stop-Process -Name x; $p='Top-Secret9'\"") == "Get-Process, Stop-Process" && Runs("powershell.exe", "powershell -Command \"$p='abc'\"") == null);
+        Check("a command in code is said to be one", Runs("powershell.exe", "powershell -enc SQBFAFgAIABhAGIAYwBkAGUA") == "" && Runs("spotify.exe", "spotify.exe a.js") == null);
+        string own3 = Story.Of(own, table, DateTime.Now, "Hello");
+        Check("what a program is, why it ran and what for", own3.Split('\n') is ["What it is: A program from " + "M. Husnan.", var why3, "What for: The window was called \"Hello\"."] && why3.StartsWith("Why it ran: "));
+        Check("a program switched off on the startup page does not start", Answers.IsOff(new byte[] { 3, 0 }) && !Answers.IsOff(new byte[] { 2, 0 }) && !Answers.IsOff(null));
+        var inside = new Options { ShowUnknown = true };
+        Alerts.Set(inside, Did("Netflix", 1, @"C:\Edge\msedge.exe") with { InBrowser = true }, true);
+        Check("an app inside a browser is known by its name alone", inside.KnownPlaces.Count == 0 && new Alerts(inside).Next([Did("Netflix", 1, @"C:\Other\chrome.exe") with { InBrowser = true }], DateTime.Now, null) == null
+            && new Alerts(inside).Next([Did("Microsoft Edge", 1, @"C:\Edge\msedge.exe")], DateTime.Now, null) != null);
         Check("a headset pulled out while a program plays", FakeSound.Try());
         Alerts.Set(know, "claude", true);
         Check("known program does not", Up(Did("Claude")) == null);
@@ -694,6 +762,21 @@ sealed class Trial
                     try { p.Kill(); } catch (InvalidOperationException) { }
                     return (from, pid);
                 }, t => asked ? t.Count == 1 && t[0].Title.Contains(busy) && t[0].Reason.Contains("Probe offer") && !Card(t) : t.Exists(a => a.Title.Contains(alone) && a.Reason.Contains("Probe late")) && Card(t));
+            Thread.Sleep(500);
+            try { Directory.Delete(folder, true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
+        if (part is "hidden" or "hidden8")
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "wdt-inside"), browser = Path.Combine(folder, "msedge.exe");
+            const string id = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App";
+            string app = NotificationLog.NameOf(id), plain = ProcessTable.NameOf(me);
+            Directory.CreateDirectory(folder);
+            foreach (string file in Directory.GetFiles(Path.GetDirectoryName(me)!)) File.Copy(file, Path.Combine(folder, Path.GetFileName(file)), true);
+            File.Copy(me, browser, true);
+            foreach (int ms in new[] { 700, 100, 30 })
+                foreach (var (what, act, who) in new[] { ("an app inside a browser has its own name", $"{ms} {id}", app), ("one without a mark, too", $"{ms} - --ip-aumid={id}", app), ("the browser itself keeps its name", $"{ms} MSEdge --ip-aumid={id}", plain) })
+                    Many($"{what}, window of {ms} ms", 5, () => { Thread.Sleep(300); var from = DateTime.Now; return (from, Start(browser, "act app " + act)); },
+                        t => t.Count > 0 && t.TrueForAll(a => a.Who == who && a.Reason.Contains($"It runs inside {plain}.") == (who == app)));
             Thread.Sleep(500);
             try { Directory.Delete(folder, true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }

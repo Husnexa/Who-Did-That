@@ -141,5 +141,22 @@
   "The sounds could not be read just now, so one may be missing.": "지금 소리를 읽지 못해 빠진 것이 있을 수 있습니다.",
   "Remove": "제거",
   "Keys for the last answer": "마지막 답을 여는 키",
-  "It has the name of a program you know, but it is another file: {0}": "아는 프로그램과 이름이 같지만 다른 파일입니다: {0}"
+  "It has the name of a program you know, but it is another file: {0}": "아는 프로그램과 이름이 같지만 다른 파일입니다: {0}",
+  "It runs inside {0}.": "{0} 안에서 실행됩니다.",
+  "What it is: {0}": "무엇인가: {0}",
+  "Why it ran: {0}": "실행된 이유: {0}",
+  "What for: {0}": "목적: {0}",
+  "A tool that other programs use to get their work done.": "다른 프로그램이 작업할 때 쓰는 도구입니다.",
+  "A program that does not let itself be looked at.": "살펴볼 수 없는 프로그램입니다.",
+  "A part of Windows.": "Windows의 일부입니다.",
+  "A program from {0}.": "{0}의 프로그램입니다.",
+  "A program that does not say who made it.": "만든 곳이 적혀 있지 않은 프로그램입니다.",
+  "It is not known any more who started it.": "무엇이 시작했는지 이제 알 수 없습니다.",
+  "It starts together with Windows.": "Windows와 함께 시작됩니다.",
+  "It was opened from the desktop, the taskbar or the Start menu.": "바탕 화면, 작업 표시줄 또는 시작 메뉴에서 열렸습니다.",
+  "Windows started it, for you or for another program.": "사용자나 다른 프로그램을 위해 Windows가 시작했습니다.",
+  "It has been running since {0}.": "{0}부터 실행 중입니다.",
+  "It ran {0}.": "{0} 실행함.",
+  "It ran a command that is hidden in code.": "코드로 숨겨진 명령을 실행했습니다.",
+  "It did not say.": "알려 주지 않았습니다."
 }

@@ -141,5 +141,22 @@
   "The sounds could not be read just now, so one may be missing.": "刚才无法读取声音，因此可能有遗漏。",
   "Remove": "移除",
   "Keys for the last answer": "显示上次答案的按键",
-  "It has the name of a program you know, but it is another file: {0}": "它与您认识的程序同名，但是另一个文件：{0}"
+  "It has the name of a program you know, but it is another file: {0}": "它与您认识的程序同名，但是另一个文件：{0}",
+  "It runs inside {0}.": "它在 {0} 中运行。",
+  "What it is: {0}": "这是什么：{0}",
+  "Why it ran: {0}": "为什么运行：{0}",
+  "What for: {0}": "用途：{0}",
+  "A tool that other programs use to get their work done.": "其他程序用来完成工作的工具。",
+  "A program that does not let itself be looked at.": "无法查看其信息的程序。",
+  "A part of Windows.": "Windows 的一部分。",
+  "A program from {0}.": "来自 {0} 的程序。",
+  "A program that does not say who made it.": "没有说明制作者的程序。",
+  "It is not known any more who started it.": "已无法得知是谁启动了它。",
+  "It starts together with Windows.": "它随 Windows 一起启动。",
+  "It was opened from the desktop, the taskbar or the Start menu.": "它是从桌面、任务栏或“开始”菜单打开的。",
+  "Windows started it, for you or for another program.": "由 Windows 启动，为您或为另一个程序。",
+  "It has been running since {0}.": "它从 {0} 开始一直在运行。",
+  "It ran {0}.": "它运行了 {0}。",
+  "It ran a command that is hidden in code.": "它运行了一条以编码隐藏的命令。",
+  "It did not say.": "没有说明。"
 }

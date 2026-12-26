@@ -3,7 +3,14 @@ using System.Runtime.InteropServices;
 
 namespace WhoDidThat.Core;
 
-public sealed record ProcessFacts(int Pid, int ParentPid, DateTime Started, string Exe, string? Path, string? Command, string Name);
+public sealed record ProcessFacts(int Pid, int ParentPid, DateTime Started, string Exe, string? Path, string? Command, string Name)
+{
+    /// <summary>The browser that this app runs in, when it has no program of its own.</summary>
+    public string? Browser { get; init; }
+
+    /// <summary>The file that really plays the sound, when it is not the one of the app.</summary>
+    public string? Engine { get; init; }
+}
 
 /// <summary>
 /// Remembers every process seen in the last minutes, so a program that has already closed can still be named.

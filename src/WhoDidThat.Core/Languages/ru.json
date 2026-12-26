@@ -141,5 +141,22 @@
   "The sounds could not be read just now, so one may be missing.": "Сейчас не удалось прочитать звуки, поэтому какой-то из них может отсутствовать.",
   "Remove": "Убрать",
   "Keys for the last answer": "Клавиши для последнего ответа",
-  "It has the name of a program you know, but it is another file: {0}": "Называется так же, как знакомая вам программа, но это другой файл: {0}"
+  "It has the name of a program you know, but it is another file: {0}": "Называется так же, как знакомая вам программа, но это другой файл: {0}",
+  "It runs inside {0}.": "Работает внутри программы {0}.",
+  "What it is: {0}": "Что это: {0}",
+  "Why it ran: {0}": "Почему запустилось: {0}",
+  "What for: {0}": "Для чего: {0}",
+  "A tool that other programs use to get their work done.": "Инструмент, с помощью которого другие программы выполняют свою работу.",
+  "A program that does not let itself be looked at.": "Программа, которая не даёт себя рассмотреть.",
+  "A part of Windows.": "Часть Windows.",
+  "A program from {0}.": "Программа от {0}.",
+  "A program that does not say who made it.": "Программа, которая не сообщает, кто её сделал.",
+  "It is not known any more who started it.": "Уже неизвестно, кто её запустил.",
+  "It starts together with Windows.": "Запускается вместе с Windows.",
+  "It was opened from the desktop, the taskbar or the Start menu.": "Открыта с рабочего стола, панели задач или из меню «Пуск».",
+  "Windows started it, for you or for another program.": "Её запустила Windows — для вас или для другой программы.",
+  "It has been running since {0}.": "Работает с {0}.",
+  "It ran {0}.": "Выполнено: {0}.",
+  "It ran a command that is hidden in code.": "Выполнена команда, скрытая в коде.",
+  "It did not say.": "Не сообщается."
 }

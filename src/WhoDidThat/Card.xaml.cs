@@ -24,8 +24,9 @@ public partial class Card : Window
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) }, _leave = new();
     Answer? _said;
     Version? _news, _waiting;
-    bool _asking, _dropped, _explained;
+    bool _asking, _dropped, _explained, _touched;
     long _shown;
+    Spot _mouse;
 
     /// <param name="watcher">Null shows invented examples, for pictures.</param>
     public Card(Watcher? watcher)
@@ -40,11 +41,13 @@ public partial class Card : Window
         _timer.Tick += (_, _) => Fill();
         IsVisibleChanged += (_, _) => _timer.IsEnabled = IsVisible;
         Deactivated += (_, _) => LostFront();
-        _leave.Tick += (_, _) => { if (IsMouseOver || IsActive || _asking) return; _leave.Stop(); Away(); };
-        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Away(); e.Handled = true; } };
+        // Being in front is no reason to stay: Windows can put the card there by itself when another window closes.
+        _leave.Tick += (_, _) => { if (_asking || Updating || _news != null || IsPointedAt()) return; Away(); };
+        PreviewMouseDown += (_, _) => InUse();
+        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Away(); e.Handled = true; } else InUse(); };
     }
 
-    /// <summary>For the keys: a look that ends with a click elsewhere or the keys again.</summary>
+    /// <summary>For the keys: a look that ends with a click elsewhere, with the keys again, or after the chosen time without a touch.</summary>
     public void Glance(Action colors)
     {
         if (IsVisible && IsActive) { Away(); return; }
@@ -54,11 +57,13 @@ public partial class Card : Window
         if (open && _news != null && !Updating && _lately.Read(TimeSpan.FromMinutes(2)).Count > 0) (_waiting, open) = (_news, false);
         _leave.Stop();
         _shown = Environment.TickCount64;
+        TakesFront(true);
         if (!open) Say(null, null);
         Place();
         if (!open) { Hopping(); Show(); }
         Activate();
         SetForegroundWindow(new WindowInteropHelper(this).Handle);
+        InUse();
     }
 
     /// <summary>Comes up by itself for a few seconds when it was a program the user does not know. The work in front stays in front.</summary>
@@ -85,13 +90,36 @@ public partial class Card : Window
     }
 
     /// <summary>With the mouse on the card it waits once more.</summary>
-    void LeaveSoon() { _leave.Interval = TimeSpan.FromSeconds(Math.Clamp(App.Options.CardSeconds, 2, 120)); _leave.Start(); }
+    void LeaveSoon() { _leave.Stop(); _leave.Interval = TimeSpan.FromSeconds(Math.Clamp(App.Options.CardSeconds, 2, 120)); _leave.Start(); }
+
+    /// <summary>Asked for or touched by the user: the chosen time begins again. The news of a version waits for its answer.</summary>
+    void InUse() { _touched = true; if (_news == null && IsVisible) LeaveSoon(); }
+
+    /// <summary>The mouse is on the card because the user moved it there. One that only lay in this corner does not count.</summary>
+    bool IsPointedAt() => GetCursorPos(out var now) && (now.X != _mouse.X || now.Y != _mouse.Y) && WindowFromPoint(now) == new WindowInteropHelper(this).Handle;
+
+    /// <summary>A card that comes by itself is never put in front by Windows. Its buttons work all the same.</summary>
+    void TakesFront(bool may)
+    {
+        nint h = new WindowInteropHelper(this).EnsureHandle();
+        int style = GetWindowLong(h, -20);
+        SetWindowLong(h, -20, may ? style & ~0x8000000 : style | 0x8000000);
+    }
+
+    struct Spot { public int X, Y; }
+    [DllImport("user32")] static extern bool GetCursorPos(out Spot p);
+    [DllImport("user32")] static extern nint WindowFromPoint(Spot p);
+    [DllImport("user32", EntryPoint = "GetWindowLongW")] static extern int GetWindowLong(nint h, int what);
+    [DllImport("user32", EntryPoint = "SetWindowLongW")] static extern int SetWindowLong(nint h, int what, int value);
 
     void ComeUp(Action colors, Answer? answer, Version? news)
     {
         colors();
         Say(answer, news);
         ShowActivated = false;
+        TakesFront(false);
+        GetCursorPos(out _mouse);
+        _touched = false;
         Place();
         Hopping();
         Show();
@@ -140,8 +168,8 @@ public partial class Card : Window
     /// <summary>What was in front closes just after the card came. That is no click elsewhere.</summary>
     void LostFront()
     {
-        if (_asking || !IsVisible || Updating || _news != null) return;
-        if (Environment.TickCount64 - _shown >= 1000) Away(); else LeaveSoon();
+        if (_asking || !IsVisible || Updating || _news != null || !_touched) return;
+        if (Environment.TickCount64 - _shown >= 1000) Away(); else InUse();
     }
 
     [DllImport("user32")] static extern nint GetForegroundWindow();
@@ -206,6 +234,7 @@ public partial class Card : Window
         _asking = true;
         string? wrong = await ((App)Application.Current).AskExact();
         _asking = false;
+        InUse();
         AllowButton.IsEnabled = true;
         if (wrong != null) Tell(wrong);
         Fill();
@@ -237,6 +266,7 @@ public partial class Card : Window
     public void Explain()
     {
         _explained = true;
+        InUse();
         StopButton.Content = Answers.PageName(_said!.SettingsPage);
         StopButton.Visibility = Seen(_said.SettingsPage != null);
         Note(_said.HowToStop);
@@ -247,6 +277,7 @@ public partial class Card : Window
     {
         SaysStop.Text = text;
         SaysStop.Visibility = Seen(text.Length > 0);
+        InUse();
         if (text.Length > 0) Common.ReadOut(SaysStop, text);
     }
 

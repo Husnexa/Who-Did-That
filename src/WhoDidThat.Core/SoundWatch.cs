@@ -233,7 +233,7 @@ public sealed class SoundWatch(ProcessTable processes, Action<Happening> report,
                 if (IsSilent(s.Meter)) continue;
                 if (!s.System && Moved(s, now)) continue;
                 s.Began = now;
-                report(new(now, s.System ? Kind.SystemSound : Kind.Sound, s.System ? null : processes.Find(s.Pid), $"started, level {peak:0.000}, session of {s.Pid}"));
+                report(new(now, s.System ? Kind.SystemSound : Kind.Sound, s.System ? null : processes.Find(s.Pid) is { } who ? Inside.OfSound(who, processes) : null, $"started, level {peak:0.000}, session of {s.Pid}"));
             }
             else if (s.Loud && now - s.LastLoud > Quiet) s.Loud = false;
         }

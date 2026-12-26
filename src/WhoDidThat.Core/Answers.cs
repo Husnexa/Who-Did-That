@@ -19,6 +19,10 @@ public sealed record Answer(DateTime Time, string Who, string Did, string Reason
     public string? Behind { get; init; }
     /// <summary>And its file.</summary>
     public string? BehindProgram { get; init; }
+    /// <summary>What the program is, why it ran and what for, one to a line.</summary>
+    public string Story { get; init; } = "";
+    /// <summary>It runs in a browser, so its file says nothing about it.</summary>
+    public bool InBrowser { get; init; }
     /// <summary>It came right after a click of the user, or while the user was working with the program.</summary>
     public bool AfterClick { get; init; }
     public string Title => $"{Who} {Did}";
@@ -55,7 +59,7 @@ public static class Answers
         foreach (var h in seen)
         {
             if (h.Kind == Kind.Sound && o.Sounds && h.Who is { } w)
-                all.Add(new(h.Time, w.Name, T("made a sound"), Origin(w, processes), T("Turn it down in the volume mixer, or look in the settings of {0}.", w.Name), w.Path, "ms-settings:apps-volume") { Kind = Kind.Sound, Behind = Behind(w, processes), BehindProgram = Starter(w, processes)?.Path, Block = w.Path == null ? null : new() { Kind = BlockKind.Sound, Name = w.Name, Target = w.Path } });
+                all.Add(new(h.Time, w.Name, T("made a sound"), Origin(w, processes), T("Turn it down in the volume mixer, or look in the settings of {0}.", w.Name), w.Path, "ms-settings:apps-volume") { Kind = Kind.Sound, Story = Story.Of(w, processes, h.Time, ""), InBrowser = InBrowser(w), Behind = Behind(w, processes), BehindProgram = Starter(w, processes)?.Path, Block = w.Path == null ? null : new() { Kind = BlockKind.Sound, Name = w.Browser ?? w.Name, Target = w.Engine ?? w.Path } });
             if (h.Kind != Kind.SystemSound || !o.WindowsSounds) continue;
             var ting = OfSystemSound(h, notes, seen, processes, appName);
             if (!o.ExactNames && ting.Certainty is Certainty.Maybe or Certainty.None) ting = ting with { Reason = $"{ting.Reason} {NameAtOnce}" };
@@ -98,7 +102,7 @@ public static class Answers
         if (h.Who == null) return new(h.Time, name, did, (reason + T("It was gone before Windows could name it.")).Trim(), "", null, null) { Certainty = Certainty.None };
         if (!h.Sure) reason = T("Probably this program.") + " " + reason;
         var (stop, page) = HowToStop(h.Who, processes);
-        return new(h.Time, name, did, (reason + Origin(h.Who, processes)).Trim(), stop, h.Who.Path, page) { Certainty = h.Sure ? Certainty.Sure : Certainty.Probable, Behind = Behind(h.Who, processes), BehindProgram = Starter(h.Who, processes)?.Path, AfterClick = h.AfterChoice || h.InUse && !h.Corner || h.Kind == Kind.FocusByUser,
+        return new(h.Time, name, did, (reason + Origin(h.Who, processes)).Trim(), stop, h.Who.Path, page) { Certainty = h.Sure ? Certainty.Sure : Certainty.Probable, Story = (h.Sure ? "" : T("Probably this program.") + "\n") + Story.Of(h.Who, processes, h.Time, h.Title), InBrowser = InBrowser(h.Who), Behind = Behind(h.Who, processes), BehindProgram = Starter(h.Who, processes)?.Path, AfterClick = h.AfterChoice || h.InUse && !h.Corner || h.Kind == Kind.FocusByUser,
             Block = h.Kind is (Kind.FocusTaken or Kind.FocusByUser) && !isNew ? null : Blocks.ForWindow(h, Behind(h.Who, processes)) };
     }
 
@@ -130,8 +134,11 @@ public static class Answers
 
     static bool IsWindows(ProcessFacts p) => p.Path == null || p.Path.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.Windows) + @"\", StringComparison.OrdinalIgnoreCase);
 
+    static bool InBrowser(ProcessFacts p) => p.Browser != null && p.Engine == null;
+
     static string Origin(ProcessFacts p, ProcessTable processes)
     {
+        if (p.Browser != null) return T("It runs inside {0}.", p.Browser);
         var parent = processes.ParentOf(p);
         if (parent == null) return "";
         if (IsScheduler(parent)) return T("It was started by a scheduled task of Windows.");
@@ -139,7 +146,7 @@ public static class Answers
         return parent.Path == p.Path ? "" : T("It was started by {0}.", parent.Name);
     }
 
-    static readonly HashSet<string> Helpers = new(StringComparer.OrdinalIgnoreCase)
+    internal static readonly HashSet<string> Helpers = new(StringComparer.OrdinalIgnoreCase)
         { "powershell.exe", "pwsh.exe", "cmd.exe", "conhost.exe", "openconsole.exe", "wscript.exe", "cscript.exe", "rundll32.exe", "mshta.exe", "bash.exe", "sh.exe" };
 
     /// <summary>Goes up from a helper to the first program that is not one. Nothing when the user or Windows started it.</summary>
@@ -152,12 +159,12 @@ public static class Answers
         return x == null || x == p || Helpers.Contains(x.Exe) || x.Exe.ToLowerInvariant() is "explorer.exe" or "svchost.exe" or "services.exe" or "windowsterminal.exe" or "system" ? null : x;
     }
 
-    static bool IsScheduler(ProcessFacts p) => p.Exe.Equals("svchost.exe", StringComparison.OrdinalIgnoreCase)
+    internal static bool IsScheduler(ProcessFacts p) => p.Exe.Equals("svchost.exe", StringComparison.OrdinalIgnoreCase)
         && p.Command?.Contains("Schedule", StringComparison.OrdinalIgnoreCase) == true;
 
     static (string Text, string Page) HowToStop(ProcessFacts p, ProcessTable processes)
     {
-        for (ProcessFacts? x = p, last = null; x != null && x != last; last = x, x = processes.ParentOf(x))
+        for (ProcessFacts? x = InBrowser(p) ? null : p, last = null; x != null && x != last; last = x, x = processes.ParentOf(x))
         {
             if (IsScheduler(x)) return (T("Open Task Scheduler, look for the task that starts this program, and disable it."), "taskschd.msc");
             if (x.Path != null && StartsWithWindows(x.Path)) return (T("{0} starts together with Windows. Switch it off on the startup page.", x.Name), "ms-settings:startupapps");
@@ -165,17 +172,21 @@ public static class Answers
         return (T("If you do not need {0}, you can remove it on the apps page of Windows. Otherwise look in its settings.", p.Name), "ms-settings:appsfeatures");
     }
 
-    static bool StartsWithWindows(string path)
+    internal static bool StartsWithWindows(string path)
     {
         const string run = @"Software\Microsoft\Windows\CurrentVersion\Run";
         foreach (var root in new[] { Registry.CurrentUser, Registry.LocalMachine })
             foreach (string key in new[] { run, @"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run" })
             {
                 using var k = root.OpenSubKey(key);
-                if (k != null && k.GetValueNames().Any(n => k.GetValue(n) is string v && v.Contains(path, StringComparison.OrdinalIgnoreCase))) return true;
+                // Switched off by the user, the entry stays and is marked with an odd number elsewhere.
+                using var off = root.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\" + (key == run ? "Run" : "Run32"));
+                if (k != null && k.GetValueNames().Any(n => k.GetValue(n) is string v && v.Contains(path, StringComparison.OrdinalIgnoreCase) && !IsOff(off?.GetValue(n)))) return true;
             }
         return false;
     }
+
+    internal static bool IsOff(object? mark) => mark is byte[] { Length: > 0 } b && (b[0] & 1) == 1;
 
     /// <summary>Says on the button where it leads.</summary>
     public static string PageName(string? page) => page switch

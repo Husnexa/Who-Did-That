@@ -97,7 +97,7 @@ public static partial class NotificationLog
         return StartName(family + "!App") ?? family.Split('_')[0];
     }
 
-    static string? StartName(string appId)
+    internal static string? StartName(string appId)
     {
         var iid = typeof(IShellItem).GUID;
         if (SHCreateItemFromParsingName(@"shell:AppsFolder\" + appId, 0, ref iid, out var item) != 0 || item.GetDisplayName(0, out nint p) != 0) return null;

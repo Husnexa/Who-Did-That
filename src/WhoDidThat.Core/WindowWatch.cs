@@ -13,7 +13,7 @@ public sealed unsafe class WindowWatch(ProcessTable processes, ChoiceWatch choic
         public DateTime Shown;
         public bool Visible, Uninvited, After, InUse, Corner, Part;
         public int Clicked;
-        public ProcessFacts? Client;
+        public ProcessFacts? Client, Named;
         public DateTime AskUntil;
     }
 
@@ -147,6 +147,7 @@ public sealed unsafe class WindowWatch(ProcessTable processes, ChoiceWatch choic
     void Report(DateTime at, Kind kind, Seen s, nint hwnd, double seconds = 0, bool after = false)
     {
         var (who, sure) = Behind(s);
+        if (who != null) s.Named = who = s.Named is { Browser: not null } n && n.Pid == who.Pid ? n : Inside.OfWindow(who, hwnd, at);
         report(new(at, kind, who, Label(s), seconds) {Window = hwnd, Title = s.Title, Class = s.Class, Width = s.Width, Height = s.Height, Sure = sure, Uninvited = s.Uninvited, InUse = s.InUse, Corner = s.Corner, AfterChoice = after || s.After && kind is not (Kind.FocusTaken or Kind.FocusFellBack) });
     }
 
