@@ -158,5 +158,7 @@
   "It has been running since {0}.": "Работает с {0}.",
   "It ran {0}.": "Выполнено: {0}.",
   "It ran a command that is hidden in code.": "Выполнена команда, скрытая в коде.",
-  "It did not say.": "Не сообщается."
+  "It did not say.": "Не сообщается.",
+  "Size of the card": "Размер карточки",
+  "Size of the detective": "Размер детектива"
 }

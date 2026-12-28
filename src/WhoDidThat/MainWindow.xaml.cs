@@ -497,6 +497,8 @@ public partial class MainWindow : Window
         Head(T("App"));
         Label(T("Theme"), Switches);
         Choose(Switches, T("Theme"), "theme", [("", T("Like Windows")), ("Light", T("Light")), ("Dark", T("Dark"))], o.Theme, v => { o.Theme = v; ((App)Application.Current).UseColors(); });
+        Size(T("Size of the card"), o.CardSize, v => o.CardSize = v);
+        Size(T("Size of the detective"), o.DetectiveSize, v => o.DetectiveSize = v);
         CheckBox? key = null;
         key = Switch(T("Show the last answer with {0}", Common.Shortcut), ((App)Application.Current).ShortcutTaken ? T("Another program already uses {0}.", Common.Shortcut) : "", o.Shortcut, v =>
         {
@@ -562,6 +564,31 @@ public partial class MainWindow : Window
             row.Children.Add(c);
         }
         into.Children.Add(row);
+    }
+
+    /// <summary>A slider in steps of five percent. The card itself shows what it does.</summary>
+    void Size(string text, int now, Action<int> set)
+    {
+        var row = new DockPanel { Margin = new(0, 8, 0, 2) };
+        var percent = new TextBlock { Text = $"{now}%", MinWidth = 48, TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+        percent.SetResourceReference(ForegroundProperty, "Text2");
+        DockPanel.SetDock(percent, Dock.Right);
+        var slide = new Slider { Minimum = Options.Smallest, Maximum = Options.Largest, SmallChange = 5, LargeChange = 25, TickFrequency = 5, IsSnapToTickEnabled = true, IsMoveToPointEnabled = true, Value = now, Width = 200, VerticalAlignment = VerticalAlignment.Center };
+        DockPanel.SetDock(slide, Dock.Right);
+        System.Windows.Automation.AutomationProperties.SetName(slide, text);
+        slide.ValueChanged += (_, e) =>
+        {
+            set((int)Math.Round(e.NewValue));
+            percent.Text = $"{(int)Math.Round(e.NewValue)}%";
+            Save();
+            if (_watcher != null) ((App)Application.Current).ShowCardSize();
+        };
+        var words = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        words.SetResourceReference(ForegroundProperty, "Text");
+        row.Children.Add(percent);
+        row.Children.Add(slide);
+        row.Children.Add(words);
+        Switches.Children.Add(row);
     }
 
     void Label(string text, Panel into)

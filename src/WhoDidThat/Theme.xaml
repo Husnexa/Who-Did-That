@@ -149,6 +149,24 @@
       </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value></Setter>
   </Style>
+  <Style x:Key="SlideArea" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+      <Border Background="Transparent"><Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}"/></Border>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Slider">
+    <Setter Property="Height" Value="28"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+      <Track x:Name="PART_Track">
+        <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource SlideArea}" Background="{DynamicResource AccentFill}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
+        <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource SlideArea}" Background="{DynamicResource Text3}" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+        <Track.Thumb><Thumb Focusable="False"><Thumb.Template><ControlTemplate TargetType="Thumb">
+          <Ellipse Width="20" Height="20" Fill="{DynamicResource Accent}" Stroke="{DynamicResource Bg}" StrokeThickness="2"/>
+        </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      </Track>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
   <Style x:Key="Choice" TargetType="RadioButton">
     <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,6,0"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">

@@ -12,7 +12,7 @@
 #define AppGuidKey "{" + AppGuid + "}_is1"
 #define Maker   "M. Husnan"
 #ifndef AppVersion
-  #define AppVersion "1.5.6"
+  #define AppVersion "1.5.7"
 #endif
 
 [Setup]

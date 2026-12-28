@@ -158,5 +158,7 @@
   "It has been running since {0}.": "Il tourne depuis {0}.",
   "It ran {0}.": "Il a exécuté {0}.",
   "It ran a command that is hidden in code.": "Il a exécuté une commande cachée sous forme de code.",
-  "It did not say.": "Il ne l’a pas dit."
+  "It did not say.": "Il ne l’a pas dit.",
+  "Size of the card": "Taille de la carte",
+  "Size of the detective": "Taille du détective"
 }

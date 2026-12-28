@@ -158,5 +158,7 @@
   "It has been running since {0}.": "它从 {0} 开始一直在运行。",
   "It ran {0}.": "它运行了 {0}。",
   "It ran a command that is hidden in code.": "它运行了一条以编码隐藏的命令。",
-  "It did not say.": "没有说明。"
+  "It did not say.": "没有说明。",
+  "Size of the card": "卡片大小",
+  "Size of the detective": "侦探大小"
 }

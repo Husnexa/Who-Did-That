@@ -89,6 +89,14 @@ public partial class Card : Window
         return true;
     }
 
+    /// <summary>Shows the chosen size at once, with the last answer in the card.</summary>
+    public void ShowSize(Action colors)
+    {
+        if (IsVisible) Place();
+        else ComeUp(colors, null, null);
+        if (_news == null) LeaveSoon();
+    }
+
     /// <summary>With the mouse on the card it waits once more.</summary>
     void LeaveSoon() { _leave.Stop(); _leave.Interval = TimeSpan.FromSeconds(Math.Clamp(App.Options.CardSeconds, 2, 120)); _leave.Start(); }
 
@@ -130,7 +138,7 @@ public partial class Card : Window
     void Hopping()
     {
         if (!SystemParameters.ClientAreaAnimation) return;
-        _hop.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(115, 0, TimeSpan.FromMilliseconds(340)) { EasingFunction = new BackEase { Amplitude = 0.5, EasingMode = EasingMode.EaseOut } });
+        _hop.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(Floor.Height.Value + 3, 0, TimeSpan.FromMilliseconds(340)) { EasingFunction = new BackEase { Amplitude = 0.5, EasingMode = EasingMode.EaseOut } });
         Bubble.BeginAnimation(OpacityProperty, new DoubleAnimationUsingKeyFrames
         {
             KeyFrames = { new DiscreteDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.Zero)), new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(130))), new LinearDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(280))) },
@@ -159,10 +167,18 @@ public partial class Card : Window
     /// <summary>The whole card grows with the text, as far as the screen has room for it.</summary>
     public void Enlarge(double size, Rect area)
     {
-        size = Math.Max(1, Math.Min(size, Math.Min(area.Height / 500, area.Width / 400)));
+        double card = App.Options.CardSize / 100.0, detective = App.Options.DetectiveSize / 100.0;
+        Bubble.LayoutTransform = card == 1 ? Transform.Identity : new ScaleTransform(card, card);
+        (Detective.Width, Detective.Height, Floor.Height) = (104 * detective, 108 * detective, new(112 * detective));
+        // The tail of the card points at the detective, who never leaves the screen.
+        double middle = Math.Max(20 + 59 * card, 4 + 52 * detective);
+        Tail.Margin = new(0, 0, (middle - 20) / card - 13, 0);
+        Detective.Margin = new(0, 0, middle - 52 * detective, -7 * detective);
+        double wide = Math.Max(40 + 360 * card, middle + 52 * detective);
+        size = Math.Min(Math.Max(1, size), Math.Min(area.Height / (388 * card + 112 * detective), area.Width / wide));
         Root.LayoutTransform = new ScaleTransform(size, size);
-        Width = 400 * size;
-        Height = Math.Min(750 * size, area.Height);
+        Width = wide * size;
+        Height = Math.Min((638 * card + 112 * detective) * size, area.Height);
     }
 
     /// <summary>What was in front closes just after the card came. That is no click elsewhere.</summary>

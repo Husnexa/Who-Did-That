@@ -37,6 +37,9 @@ static class Examples
         // Never the options of whoever draws the picture: they name the programs on that PC.
         var plain = new Options();
         foreach (var o in typeof(Options).GetProperties().Where(o => o.CanWrite && o.Name != nameof(Options.Language))) o.SetValue(App.Options, o.GetValue(plain));
+        // --sizes 60x150: the card at 60 percent, the detective at 150.
+        var words = Environment.GetCommandLineArgs();
+        if (Array.IndexOf(words, "--sizes") is >= 0 and var at && words.ElementAtOrDefault(at + 1)?.Split('x') is [var card, var detective]) (App.Options.CardSize, App.Options.DetectiveSize) = (int.Parse(card), int.Parse(detective));
         if (page is "empty" or "quiet") List = [];
         if (page == "unsure") List = [List[^1]];
         if (page == "ting") List = [Ting, List[^1]];
@@ -61,7 +64,7 @@ static class Examples
         {
             var c = new Card(null);
             (w, root) = (c, c.Root);
-            if (large) c.Enlarge(2.25, new(0, 0, 1920, 1040));
+            if (large || App.Options.CardSize != 100 || App.Options.DetectiveSize != 100) c.Enlarge(large ? 2.25 : 1, new(0, 0, 1920, 1040));
             c.Say(null, page == "news" ? ((App)Application.Current).Newer : null);
             if (page == "stop") c.Explain();
             root.Background = new LinearGradientBrush(dark ? Color.FromRgb(38, 50, 78) : Color.FromRgb(95, 155, 216), dark ? Color.FromRgb(70, 84, 120) : Color.FromRgb(219, 234, 246), 70);

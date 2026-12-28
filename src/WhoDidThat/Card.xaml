@@ -5,11 +5,11 @@
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13.5" UseLayoutRounding="True">
   <!-- The empty part of the window is see-through, and clicks there go to whatever is behind it. -->
   <Grid x:Name="Root">
-    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="112"/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition x:Name="Floor" Height="112"/></Grid.RowDefinitions>
     <Grid x:Name="Bubble" Margin="20,20,20,0" VerticalAlignment="Bottom" Cursor="Hand" MouseLeftButtonUp="OnCard">
       <Border CornerRadius="20" Margin="0,0,0,12" Background="{DynamicResource Panel}">
         <Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="4" Direction="270" Opacity="0.28"/></Border.Effect></Border>
-      <Path Data="M0,0 L13,13 L26,0" Width="26" Height="13" Fill="{DynamicResource Panel}" Stroke="{DynamicResource Rim}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,46,0" Panel.ZIndex="1"/>
+      <Path x:Name="Tail" Data="M0,0 L13,13 L26,0" Width="26" Height="13" Fill="{DynamicResource Panel}" Stroke="{DynamicResource Rim}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,46,0" Panel.ZIndex="1"/>
       <Border CornerRadius="20" Margin="0,0,0,12" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Rim}" BorderThickness="1.5">
         <ScrollViewer x:Name="Talk" VerticalScrollBarVisibility="Auto" Focusable="False">
           <StackPanel Margin="18,16,18,16">

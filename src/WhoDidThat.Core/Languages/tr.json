@@ -158,5 +158,7 @@
   "It has been running since {0}.": "{0} zamanından beri çalışıyor.",
   "It ran {0}.": "{0} çalıştırdı.",
   "It ran a command that is hidden in code.": "Kod içinde gizlenmiş bir komut çalıştırdı.",
-  "It did not say.": "Belirtmedi."
+  "It did not say.": "Belirtmedi.",
+  "Size of the card": "Kartın boyutu",
+  "Size of the detective": "Dedektifin boyutu"
 }

@@ -158,5 +158,7 @@
   "It has been running since {0}.": "{0} から動いています。",
   "It ran {0}.": "{0} を実行しました。",
   "It ran a command that is hidden in code.": "符号化されて読めないコマンドを実行しました。",
-  "It did not say.": "示されていません。"
+  "It did not say.": "示されていません。",
+  "Size of the card": "カードの大きさ",
+  "Size of the detective": "探偵の大きさ"
 }

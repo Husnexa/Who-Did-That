@@ -32,7 +32,7 @@ The setup installs for you alone, without an administrator and without a questio
 The app is not code-signed, so SmartScreen may warn at the first start. Every release has a `SHA256SUMS.txt` to check a download against:
 
 ```powershell
-Get-FileHash .\WhoDidThat-Setup-1.5.6.exe
+Get-FileHash .\WhoDidThat-Setup-1.5.7.exe
 ```
 
 ## How it works
@@ -67,7 +67,7 @@ When a helper such as PowerShell did it, the answer also names the program behin
 
 Every one of these has its own switch in the options, and so do the shortcut and the start with Windows. The setup asks about the start with Windows.
 
-**Theme and updates.** Light, dark, or like Windows. When a new version is out, the detective comes up by himself and says so, without taking you out of your work, and the icon beside the clock gets a dot. "Later" sends him away for a week; one press on "Update to …" fetches the new version, checks it against its checksum and puts it in place. Versions before 1.2.0 have no such button, so get this one by hand once.
+**Theme, size and updates.** Light, dark, or like Windows. Two sliders under Options make the card and the detective smaller or larger, and the card shows it at once. When a new version is out, the detective comes up by himself and says so, without taking you out of your work, and the icon beside the clock gets a dot. "Later" sends him away for a week; one press on "Update to …" fetches the new version, checks it against its checksum and puts it in place. Versions before 1.2.0 have no such button, so get this one by hand once.
 
 ## Pictures
 

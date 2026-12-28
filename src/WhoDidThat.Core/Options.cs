@@ -24,6 +24,10 @@ public sealed class Options
     public bool ShowUnknown { get; set; }
     /// <summary>How many seconds the card stays that came up by itself.</summary>
     public int CardSeconds { get; set; } = 5;
+    /// <summary>The size of the card and of the detective under it, in percent.</summary>
+    public int CardSize { get; set; } = 100;
+    public int DetectiveSize { get; set; } = 100;
+    public const int Smallest = 50, Largest = 200;
     /// <summary>Names of programs and websites the user knows.</summary>
     public List<string> Known { get; set; } = [];
     /// <summary>"Light" or "Dark". Empty follows Windows.</summary>
@@ -55,6 +59,7 @@ public sealed class Options
         (o.Theme, o.Language, o.ToldVersion, o.Keys) = (o.Theme ?? "", o.Language ?? "", o.ToldVersion ?? "", o.Keys ?? "");
         o.Minutes = Math.Clamp(o.Minutes, 1, 60);
         o.CardSeconds = Math.Clamp(o.CardSeconds, 2, 120);
+        (o.CardSize, o.DetectiveSize) = (Math.Clamp(o.CardSize, Smallest, Largest), Math.Clamp(o.DetectiveSize, Smallest, Largest));
         o.Known = (o.Known ?? []).Where(k => k != null).ToList();
         o.KnownPlaces = (o.KnownPlaces ?? []).Where(p => p.Value != null).ToDictionary(p => p.Key, p => p.Value.Where(x => x != null).ToList());
         o.Blocked = (o.Blocked ?? []).Where(b => b != null).ToList();

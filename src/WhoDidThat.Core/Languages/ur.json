@@ -158,5 +158,7 @@
   "It has been running since {0}.": "یہ {0} سے چل رہا ہے۔",
   "It ran {0}.": "اس نے {0} چلایا۔",
   "It ran a command that is hidden in code.": "اس نے کوڈ میں چھپی ہوئی کمانڈ چلائی۔",
-  "It did not say.": "اس نے نہیں بتایا۔"
+  "It did not say.": "اس نے نہیں بتایا۔",
+  "Size of the card": "کارڈ کا سائز",
+  "Size of the detective": "جاسوس کا سائز"
 }

@@ -158,5 +158,7 @@
   "It has been running since {0}.": "يعمل منذ {0}.",
   "It ran {0}.": "شغّل {0}.",
   "It ran a command that is hidden in code.": "شغّل أمرًا مخفيًا في صورة رموز.",
-  "It did not say.": "لم يذكر ذلك."
+  "It did not say.": "لم يذكر ذلك.",
+  "Size of the card": "حجم البطاقة",
+  "Size of the detective": "حجم المحقق"
 }

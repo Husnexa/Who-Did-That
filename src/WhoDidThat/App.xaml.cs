@@ -257,6 +257,8 @@ public partial class App : Application
     public bool IsDark => _colors == "Dark";
 
     /// <summary>Windows can change its colours at any time, so they are looked up each time the card opens.</summary>
+    public void ShowCardSize() => (_card ??= new(_watcher)).ShowSize(UseColors);
+
     public void UseColors()
     {
         string now = SystemParameters.HighContrast ? "Contrast " + SystemColors.WindowColor + SystemColors.HighlightColor + SystemColors.WindowTextColor

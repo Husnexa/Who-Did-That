@@ -436,6 +436,13 @@ sealed class Trial
         Check("anything else is no version", new[] { "", "/Husnexa/Who-Did-That/releases", "/x/releases/tag/v2", "/x/releases/tag/v1.2.0-beta" }.All(a => Updates.VersionIn(a) == null));
         Check("an app for all users is updated for all users", Updates.IsForAll(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + @"\Who Did That\WhoDidThat.exe") && !Updates.IsForAll(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\Programs\Who Did That\WhoDidThat.exe"));
         Check("the card stays five seconds unless another time was chosen", new Options().CardSeconds == 5 && JsonSerializer.Deserialize<Options>("{}")!.CardSeconds == 5 && JsonSerializer.Deserialize<Options>("{\"CardSeconds\":3}")!.CardSeconds == 3);
+        string sizes = Path.GetTempFileName();
+        File.WriteAllText(sizes, "{\"CardSize\":5,\"DetectiveSize\":900}");
+        var wild = Options.Load(sizes);
+        new Options { CardSize = 70, DetectiveSize = 130 }.Save(sizes);
+        var same = Options.Load(sizes);
+        File.Delete(sizes);
+        Check("the sizes of card and detective are kept, and stay within bounds", (wild.CardSize, wild.DetectiveSize) == (50, 200) && (same.CardSize, same.DetectiveSize) == (70, 130) && (new Options().CardSize, new Options().DetectiveSize) == (100, 100));
         var know = new Options { ShowUnknown = true };
         Answer Did(string name, int ago = 1, string? path = null) => new(DateTime.Now.AddSeconds(-ago), name, "made a sound", "", "", path, null) { Kind = Kind.Sound };
         string? Up(params Answer[] a) => new Alerts(know).Next(a, DateTime.Now, @"C:\front.exe")?.Who;

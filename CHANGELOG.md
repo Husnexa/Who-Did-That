@@ -1,5 +1,9 @@
 # Changes
 
+## 1.5.7
+
+- The card and the detective under it can each be made smaller or larger, from 50 to 200 percent, with two sliders under Options. The card shows the new size at once.
+
 ## 1.5.6
 
 - An app that runs inside a browser is told by its own name: "It was Netflix." instead of "It was Microsoft Edge.", for the Netflix app of the Store and for web apps of Edge and Chrome. The card says in which browser it runs. A sound that WhatsApp and others play through WebView2 carries the name of that program too.
